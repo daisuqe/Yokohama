@@ -12,3 +12,7 @@ tools/
 music/*.wav
 cloudflare/import.sql
 map_png/
+
+# 公開しないもの(作業用・控え)
+_work/
+.claude/
