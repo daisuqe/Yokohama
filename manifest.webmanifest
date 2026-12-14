@@ -1,0 +1,16 @@
+{
+  "name": "Yokohama",
+  "short_name": "Yokohama",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#a6dcfa",
+  "theme_color": "#7ec6f3"
+}

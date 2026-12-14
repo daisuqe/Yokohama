@@ -15,7 +15,9 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png">   <!-- Androidの「ホーム画面に追加」用(apple-touch-icon と同じ画像) -->
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
   html,body{margin:0;height:100%;overflow:hidden;color:#fff;overscroll-behavior:none;
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -2718,6 +2720,8 @@ if(DEV && new URLSearchParams(location.search).get('demo')==='clear'){        //
 }
 initCars(PREVIEW ? 0 : CAR_COUNT);              // タイトル画面のプレビューは止まった絵なので、車は出さない(走って途中で止まって見えるため)
 requestAnimationFrame(frame);
+// オフライン対応: 一度開いたあとは、通信がなくても起動できる(sw.js)。http/https のときだけ登録(ファイルを直接開いたときは登録しない)
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !PREVIEW) addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
 </script>
 </body>
 </html>
